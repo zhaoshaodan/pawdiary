@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support, frequently asked questions, and a feedback template for PawDiary-Sound & Care Guide.">
+  <title>Support | PawDiary-Sound &amp; Care Guide</title>
+  <link rel="icon" type="image/png" href="assets/icon-1024.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- PUBLISHER: Replace all &lt;...&gt; placeholders before publishing. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-1024.png" alt="PawDiary paw print logo" width="52" height="52">
+        <span class="brand-name">PawDiary-Sound &amp; Care Guide<span class="brand-tag">Overseas edition · iOS</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="publisher-notice">
+    <strong>Replace placeholders before publishing:</strong> &lt;SUPPORT_RESPONSE_TIME&gt;, &lt;YOUR_DOMAIN&gt;, &lt;COMPANY_LEGAL_NAME&gt;, &lt;EFFECTIVE_DATE&gt;.
+  </div>
+
+  <main>
+    <div class="page-intro">
+      <h1>Support</h1>
+      <p>Need help with PawDiary-Sound &amp; Care Guide? Check the answers below or contact our support team.</p>
+      <p><strong>Support email:</strong> <a href="mailto:yctou2026@163.com">yctou2026@163.com</a><br>
+      <strong>Typical response time:</strong> &lt;SUPPORT_RESPONSE_TIME&gt;</p>
+    </div>
+
+    <div class="disclaimer" role="note" aria-label="Non-medical notice">
+      <strong>Important Notice — Not a Veterinary Diagnosis</strong>
+      <p>This is not a veterinary diagnosis. If symptoms persist or worsen, consult a licensed veterinarian. Do not administer medication without professional advice.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+
+      <details class="faq">
+        <summary>Why did my recording or photo upload fail or time out?</summary>
+        <div class="faq-body">
+          <p>Check your internet connection and try again. Audio clips must be <strong>3–10 seconds</strong> in M4A or WAV format and no larger than <strong>5 MB</strong>; photos must be JPEG or HEIC and no larger than <strong>10 MB</strong>. If the service does not respond within <strong>30 seconds</strong>, or returns HTTP 503, PawDiary explains the reason, falls back to the localized offline static care checklist, and <strong>does not deduct an analysis from your monthly quota</strong>.</p>
+          <p>HTTP 400 means the file or parameters were not accepted; HTTP 401 means the device token needs to be refreshed (restart the app); HTTP 413 means the file exceeds the size limit. In all cases no quota is charged.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Why does the result ask me to see a veterinarian instead of naming a medicine or dose?</summary>
+        <div class="faq-body">
+          <p>PawDiary is a general care screening and journaling tool, not a veterinary practice. To comply with the non-medical red line (App Store 1.4.1) and applicable veterinary regulations, results never provide diagnoses, prescriptions, medication names, dosages, or efficacy claims. Every result shows a standalone "When to See a Veterinarian" block together with the fixed non-medical disclaimer. If symptoms persist or worsen, consult a licensed veterinarian.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>How do the Free 3 / Pro 20 monthly limits and answer cache work?</summary>
+        <div class="faq-body">
+          <p>Free users receive <strong>3 analyses per month</strong>; PawDiary Pro subscribers receive <strong>20 analyses per month</strong>, a hard cap enforced per anonymous device. Identical questions with the same language and pet context are cached locally — a cache hit is marked "Cached answer" and <strong>does not consume quota</strong>. HTTP 429 indicates either rate limiting or that your monthly cap has been reached; when an upgrade is required, the app guides you to subscribe in the App Store. Errors, timeouts, offline fallback, and cache hits never debit quota.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>How do subscriptions, the 7-day free trial, and Restore Purchases work?</summary>
+        <div class="faq-body">
+          <p>PawDiary Pro is <strong>$29.99/year</strong> or <strong>$4.99/month</strong>, with a <strong>7-day free trial</strong> for new subscribers. All purchases go through App Store In-App Purchase; there is no external payment link or web checkout. To restore a previous purchase, open the app's <strong>Settings → Restore Purchases</strong> button, or manage your subscription in the App Store: <strong>Settings → Apple Account → Subscriptions</strong>.</p>
+          <p>During <code>trialing</code>, <code>active</code>, and <code>grace_period</code>, the 20-analysis Pro quota stays open (during a grace period a "billing needs an update" banner appears without blocking use). If billing enters <code>billing_retry</code> or <code>expired</code>, entitlement falls back to Free 3/month. After <code>cancelled</code>, Pro benefits remain available until the end of the paid period. Cancellations and refunds follow Apple's App Store rules.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>How do I export my data or erase all cloud data?</summary>
+        <div class="faq-body">
+          <p>Open <strong>Settings → Privacy &amp; Data</strong>. Local care data can be exported as CSV (UTF-8 with BOM) or PNG, and "Erase All Local Data" deletes pets, events, reminders, and local cache on this device. "Erase All Cloud Data" calls <code>POST /v1/me/data/delete</code> to delete stored analyses, upload objects, quota and consent records, revokes upload consent, rotates the device token, and clears the local cache. Raw uploaded audio and photos also expire automatically within <strong>24 hours</strong>. For GDPR access or deletion requests, email <code>yctou2026@163.com</code>; see our <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Which languages are supported, and how do I change the interface language?</summary>
+        <div class="faq-body">
+          <p>AI screening and Q&amp;A are available in <strong>English (EN), Japanese (JA), Spanish (ES), and Portuguese (PT)</strong>, with Simplified Chinese (zh-Hans) also provided in the app. Open <strong>Settings → Language</strong> to follow the system language or select a specific language manually; answers, disclaimers, veterinarian guidance, and the offline checklist follow your selected language.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Who can use PawDiary?</summary>
+        <div class="faq-body">
+          <p>PawDiary is intended for users aged <strong>13+</strong> (<strong>16+</strong> in the EU/EEA and other regions with a higher digital consent age). It is distributed in overseas regions only and is not available in mainland China. On first launch you confirm that you meet the minimum age in your region; we do not collect your birth date.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">Send us feedback</h2>
+      <p>Email <a href="mailto:yctou2026@163.com">yctou2026@163.com</a> using the template below. Please do <strong>not</strong> include personal identity data or sensitive pet medical information (such as veterinary records or photos of wounds).</p>
+      <pre class="template">App version:       &lt;APP_VERSION&gt;
+Device &amp; iOS:       &lt;DEVICE_MODEL&gt;, &lt;IOS_VERSION&gt;
+Interface language: &lt;EN|JA|ES|PT|ZH-HANS&gt;
+Request ID (if shown in the app): &lt;REQUEST_ID&gt;
+Description of the issue: &lt;YOUR_DESCRIPTION&gt;</pre>
+      <p style="font-size:0.9rem;color:var(--ink-muted);">The request ID appears on analysis result and detail screens and helps us locate a specific failed or degraded request without accessing your private care journal.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+      <p class="footer-meta">Service domain: &lt;YOUR_DOMAIN&gt; · Support: yctou2026@163.com · Data protection: yctou2026@163.com</p>
+      <p class="footer-meta">&copy; &lt;EFFECTIVE_DATE&gt; &lt;COMPANY_LEGAL_NAME&gt;, &lt;COMPANY_ADDRESS&gt;. Replace placeholders before publishing.</p>
+      <div class="footer-disclaimer">
+        <p>This is not a veterinary diagnosis. If symptoms persist or worsen, consult a licensed veterinarian. Do not administer medication without professional advice.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

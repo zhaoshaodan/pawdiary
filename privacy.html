@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for PawDiary-Sound & Care Guide: overseas hosting, explicit consent, 24-hour raw upload expiry, and GDPR rights.">
+  <title>Privacy Policy | PawDiary-Sound &amp; Care Guide</title>
+  <link rel="icon" type="image/png" href="assets/icon-1024.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- PUBLISHER: Replace all &lt;...&gt; placeholders before publishing. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-1024.png" alt="PawDiary paw print logo" width="52" height="52">
+        <span class="brand-name">PawDiary-Sound &amp; Care Guide<span class="brand-tag">Overseas edition · iOS</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="publisher-notice">
+    <strong>Replace placeholders before publishing:</strong> &lt;YOUR_DOMAIN&gt;, &lt;COMPANY_LEGAL_NAME&gt;, &lt;COMPANY_ADDRESS&gt;, &lt;EFFECTIVE_DATE&gt;.
+  </div>
+
+  <main>
+    <div class="page-intro">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective date:</strong> &lt;EFFECTIVE_DATE&gt;</p>
+      <p>This Privacy Policy explains how PawDiary-Sound &amp; Care Guide ("PawDiary", "we", "us") handles information when you use the iOS app and its overseas-hosted services. This policy is hosted outside mainland China and applies only to the overseas edition of the app.</p>
+    </div>
+
+    <div class="disclaimer" role="note" aria-label="Non-medical notice">
+      <strong>Important Notice — Not a Veterinary Diagnosis</strong>
+      <p>This is not a veterinary diagnosis. If symptoms persist or worsen, consult a licensed veterinarian. Do not administer medication without professional advice.</p>
+    </div>
+
+    <section class="section card-surface" aria-labelledby="controller">
+      <h2 id="controller">1. Data Controller &amp; Contact</h2>
+      <dl class="facts">
+        <dt>Controller</dt><dd>&lt;COMPANY_LEGAL_NAME&gt;</dd>
+        <dt>Address</dt><dd>&lt;COMPANY_ADDRESS&gt;</dd>
+        <dt>Data protection contact</dt><dd>yctou2026@163.com</dd>
+        <dt>Service domain</dt><dd>&lt;YOUR_DOMAIN&gt;</dd>
+      </dl>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="collect">
+      <h2 id="collect">2. Information We Collect</h2>
+      <ul>
+        <li><strong>Anonymous device identifier:</strong> an app-generated UUID stored in iOS Keychain, sent as <code>Authorization: Bearer &lt;device_token&gt;</code>. There is no account system, no login, and no email or phone number collected by the app.</li>
+        <li><strong>Consent record:</strong> the timestamp (<code>consent_at</code>) and the interface language in which you granted explicit GDPR consent before your first upload, plus the age-threshold confirmation (no birth date is collected).</li>
+        <li><strong>Local pet profile and care journal:</strong> pet name, species, breed, birthday, weight, avatar, care events (vaccination, deworming, bath, nail trim, weight, custom), recurring reminders, and timeline entries are stored locally on your device with SwiftData. A pet context digest (<code>pet_context</code>) is included with an analysis request <strong>only when you actively start an analysis</strong>; it is never silently uploaded.</li>
+        <li><strong>Uploaded media:</strong> audio clips (3–10 seconds, M4A or WAV, up to 5 MB) for vocalization screening, and photos (JPEG or HEIC, up to 10 MB) with a selected body part for photo screening.</li>
+        <li><strong>Analysis results and usage counters:</strong> compliance-filtered result text, a request ID, and monthly usage counts used to enforce quotas (Free 3 / Pro 20 analyses per month) and to detect cached answers.</li>
+        <li><strong>Subscription status:</strong> plan, entitlement status, and expiry synchronized from App Store purchases via RevenueCat Webhook. Payments themselves are processed by Apple; we do not receive payment card details.</li>
+      </ul>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="purposes">
+      <h2 id="purposes">3. Purposes and Legal Bases</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Purpose</th><th>Data used</th><th>Legal basis (GDPR)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Provide AI-assisted screening, photo observations, and multilingual general care Q&amp;A</td>
+              <td>Uploaded audio / photo, selected language, optional <code>pet_context</code>, consent record</td>
+              <td>Explicit consent — Art. 6(1)(a)</td>
+            </tr>
+            <tr>
+              <td>Enforce monthly quotas, cache identical questions locally, and provide purchased entitlements</td>
+              <td>Anonymous device token, usage counters, subscription status</td>
+              <td>Performance of a contract — Art. 6(1)(b)</td>
+            </tr>
+            <tr>
+              <td>Monthly service cost review and abuse / rate-limit protection</td>
+              <td><code>request_id</code>, result text, <code>cost_usd</code>, device token</td>
+              <td>Performance of a contract — Art. 6(1)(b)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You may withdraw consent at any time; withdrawal does not affect processing carried out before withdrawal. Withdrawing consent disables AI features and erases cloud data as described below.</p>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="retention">
+      <h2 id="retention">4. Retention and Deletion</h2>
+      <ul>
+        <li><strong>Raw uploads:</strong> original audio and photo objects are automatically deleted within <strong>24 hours</strong> after analysis via object-storage TTL expiry.</li>
+        <li><strong>Analysis records:</strong> we retain only the compliance-filtered analysis result text, request ID, and <code>cost_usd</code> for monthly cost review. Raw media is not retained long term.</li>
+        <li><strong>One-tap cloud erasure:</strong> in Settings, "Erase All Cloud Data" calls <code>POST /v1/me/data/delete</code>. This removes your <code>analyses</code> rows, uploaded objects, quota and consent records, revokes upload consent, rotates the device token, and clears the local result cache. Local pet profiles and care journal entries on your iPhone are preserved unless you separately choose "Erase All Local Data".</li>
+        <li><strong>No model training:</strong> your pet's data, audio, photos, and questions are never used to train or fine-tune models.</li>
+      </ul>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="third-parties">
+      <h2 id="third-parties">5. Third Parties and Cross-Border Transfers</h2>
+      <p>All backend services, model APIs, object storage, and this privacy policy page are hosted <strong>outside mainland China</strong>. We do not deploy any component of the overseas edition in mainland China, and we do not transfer personal data to mainland China.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Provider</th><th>Purpose</th><th>Data</th><th>Region</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>&lt;CLOUD_HOSTING_PROVIDER&gt;</td><td>API gateway, database, object storage with 24h TTL</td><td>Device token, request metadata, result text, temporary media</td><td>&lt;OVERSEAS_HOSTING_REGION&gt;</td></tr>
+            <tr><td>&lt;MODEL_API_PROVIDER&gt;</td><td>Audio, vision, and text screening inference</td><td>Uploaded media, language, optional pet context, question text</td><td>&lt;OVERSEAS_MODEL_REGION&gt;</td></tr>
+            <tr><td>RevenueCat</td><td>Subscription management and entitlement Webhook</td><td>Anonymous app user ID, plan, status, expiry</td><td>Overseas</td></tr>
+            <tr><td>Apple App Store</td><td>In-App Purchase processing</td><td>Purchase and subscription records (handled by Apple)</td><td>Overseas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Replace the provider and region placeholders above with your contracted vendors and their actual processing regions before publishing.</p>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="rights">
+      <h2 id="rights">6. Your Rights</h2>
+      <p>Depending on your jurisdiction (including the GDPR, UK GDPR, and CCPA/CPRA), you may have the right to:</p>
+      <ul>
+        <li>Access and obtain a copy of the personal data we hold about your device;</li>
+        <li>Export your local care data from the app (CSV / PNG) and request a copy of cloud records;</li>
+        <li>Request rectification or erasure of your data;</li>
+        <li>Withdraw consent at any time and restrict or object to processing;</li>
+        <li>Lodge a complaint with your local data protection supervisory authority.</li>
+      </ul>
+      <p><strong>How to exercise:</strong> use "Erase All Cloud Data" in the app for immediate self-service deletion, or email <code>yctou2026@163.com</code>. We respond within <code>&lt;PRIVACY_RESPONSE_TIME&gt;</code>. Because the app has no account system, we may ask for your anonymous device token or a request ID to locate the relevant records; please do not include medical records or other sensitive personal information in your request.</p>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="children">
+      <h2 id="children">7. Children's Privacy (COPPA)</h2>
+      <p>PawDiary is intended for users aged <strong>13+</strong>, and <strong>16+</strong> in the EU/EEA and other regions with a higher age of digital consent. The app is not directed to children, does not knowingly collect personal information from anyone under 13, and does not collect birth dates. If you believe a child has provided data to us, contact <code>yctou2026@163.com</code> and we will delete the associated records. Parent or guardian enquiries: <code>yctou2026@163.com</code>.</p>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="security">
+      <h2 id="security">8. Security</h2>
+      <ul>
+        <li>All network communication uses HTTPS with TLS 1.2+ to overseas endpoints only; the release build has no App Transport Security exceptions.</li>
+        <li>The anonymous device token is stored in iOS Keychain with a UserDefaults fallback on simulators and rotated when consent is revoked.</li>
+        <li>Least-privilege permission model: microphone, photo library, and camera are requested only when you use the corresponding feature; local notifications are optional.</li>
+        <li>No third-party analytics, crash-reporting, advertising, or attribution SDKs; no App Tracking Transparency (ATT) tracking; no access to location, contacts, or Bluetooth.</li>
+      </ul>
+    </section>
+
+    <section class="section card-surface" aria-labelledby="updates">
+      <h2 id="updates">9. Non-Medical Notice and Policy Updates</h2>
+      <p>PawDiary provides general observation and care direction only, with a standalone "when to see a veterinarian" block on every result. We may update this Privacy Policy as the service evolves; material changes will be posted on this page with a revised effective date. Continued use of the app after an update constitutes acceptance of the revised policy.</p>
+      <p>Questions about privacy: <a href="mailto:yctou2026@163.com">yctou2026@163.com</a>. For technical help, visit <a href="support.html">Support</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+      <p class="footer-meta">Service domain: &lt;YOUR_DOMAIN&gt; · Support: yctou2026@163.com · Data protection: yctou2026@163.com</p>
+      <p class="footer-meta">&copy; &lt;EFFECTIVE_DATE&gt; &lt;COMPANY_LEGAL_NAME&gt;, &lt;COMPANY_ADDRESS&gt;. Replace placeholders before publishing.</p>
+      <div class="footer-disclaimer">
+        <p>This is not a veterinary diagnosis. If symptoms persist or worsen, consult a licensed veterinarian. Do not administer medication without professional advice.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
